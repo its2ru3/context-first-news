@@ -1,0 +1,25 @@
+{
+  "name": "context-first-news",
+  "version": "1.0.0",
+  "description": "A depth-first news platform delivering one fully-contextualized story per day",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
+    "build": "npm run build --prefix frontend && npm run build --prefix backend",
+    "start": "concurrently \"npm start --prefix frontend\" \"npm start --prefix backend\"",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "db:migrate": "cd backend && npm run migrate",
+    "db:seed": "cd backend && npm run seed",
+    "services:setup": "cd services && python -m venv venv_context_first_news && pip install -r requirements.txt",
+    "services:dev": "cd services && python app.py",
+    "services:activate": "cd services && python -m venv venv_context_first_news"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  }
+}

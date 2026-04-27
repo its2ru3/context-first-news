@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Context-First News</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Brand Anchors -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-editorial": "#1A1A1A",
+                        "primary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c4c7c7",
+                        "inverse-primary": "#c8c6c5",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#ddd9d8",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "primary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#b2c5ff",
+                        "primary-container": "#1c1b1b",
+                        "on-surface": "#1c1b1b",
+                        "secondary-container": "#316dec",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "outline": "#747878",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-fixed": "#ffdcc3",
+                        "surface-morphic": "rgba(255, 255, 255, 0.65)",
+                        "sector-inactive": "#F3F4F6",
+                        "surface-base": "#FCFAF8",
+                        "tertiary-container": "#2f1500",
+                        "on-primary-fixed-variant": "#474646",
+                        "secondary-fixed": "#dae2ff",
+                        "background": "#fdf8f8",
+                        "surface-bright": "#fdf8f8",
+                        "error-container": "#ffdad6",
+                        "border-subtle": "rgba(0, 0, 0, 0.08)",
+                        "on-tertiary-container": "#c76c00",
+                        "inverse-surface": "#313030",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#2f1500",
+                        "surface-container-highest": "#e5e2e1",
+                        "surface-container-high": "#ebe7e6",
+                        "on-surface-variant": "#444748",
+                        "surface": "#fdf8f8",
+                        "inverse-on-surface": "#f4f0ef",
+                        "on-primary-container": "#858383",
+                        "on-background": "#1c1b1b",
+                        "error": "#ba1a1a",
+                        "surface-container": "#f1edec",
+                        "surface-tint": "#5f5e5e",
+                        "secondary": "#0053cf",
+                        "text-muted": "#666666",
+                        "on-secondary-fixed-variant": "#003fa3",
+                        "sector-active": "#121212",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#001848",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "surface-container-low": "#f7f3f2",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "reading-column": "680px",
+                        "stack-gap": "64px",
+                        "card-padding": "24px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-h1": ["newsreader"],
+                        "headline-h2": ["newsreader"],
+                        "body-ui": ["workSans"],
+                        "body-reading": ["workSans"],
+                        "label-caps": ["inter"],
+                        "metadata": ["inter"],
+                        "display-story": ["newsreader"]
+                    },
+                    "fontSize": {
+                        "headline-h1": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-h2": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-ui": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-reading": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "metadata": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "display-story": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-text-editorial antialiased min-h-screen font-body-ui">
+<!-- TopAppBar -->
+<header class="bg-white/70 dark:bg-zinc-950/70 backdrop-blur-xl font-serif antialiased border-b border-white/20 dark:border-zinc-800/50 shadow-sm shadow-zinc-200/20 dark:shadow-none fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16">
+<div class="flex items-center">
+<!-- Brand Logo -->
+<span class="text-2xl font-black tracking-tighter text-zinc-900 dark:text-zinc-50 uppercase">THE CONTEXT</span>
+</div>
+<div class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50">
+<button class="scale-95 active:opacity-80 transition-transform hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+<button class="scale-95 active:opacity-80 transition-transform hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-16 pb-32">
+<!-- Story Stack (Scrolling Full Page Layouts) -->
+<section class="flex flex-col gap-stack-gap">
+<!-- Story 1: First Viewport Hero -->
+<article class="min-h-[870px] flex flex-col md:flex-row items-center max-w-container-max mx-auto px-6 pt-12 gap-12 relative">
+<div class="w-full md:w-1/2 flex flex-col z-10">
+<div class="flex items-center gap-3 mb-6">
+<span class="font-label-caps text-label-caps uppercase text-primary border border-white/40 bg-white/50 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">Politics</span>
+<span class="font-metadata text-metadata text-text-muted">Oct 24, 2023</span>
+<span class="w-1 h-1 bg-text-muted rounded-full"></span>
+<span class="font-metadata text-metadata text-text-muted">8 MIN READ</span>
+</div>
+<h1 class="font-display-story text-display-story text-primary mb-6">The Changing Landscape of India's Democratic Institutions</h1>
+<p class="font-body-reading text-body-reading text-on-surface-variant max-w-reading-column mb-8">
+                        A deep dive into recent legislative shifts, exploring how evolving policy frameworks are reshaping the federal structure and the balance of power within the subcontinent.
+                    </p>
+<!-- Article Context Module (Morphic) -->
+<div class="bg-white/60 dark:bg-zinc-900/60 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 p-6 rounded-2xl w-fit shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+<h3 class="font-headline-h2 text-headline-h2 mb-2 text-primary">Why it Matters</h3>
+<p class="font-body-ui text-body-ui text-on-surface-variant">
+                            New amendments passed in the winter session fundamentally alter state-level autonomy in resource allocation.
+                        </p>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-[614px] md:h-[819px] relative rounded-2xl overflow-hidden shadow-lg shadow-black/5">
+<img alt="Architectural detail of an Indian government building with classical columns bathed in warm afternoon sunlight." class="absolute inset-0 w-full h-full object-cover" data-alt="Architectural detail of an Indian government building with classical columns bathed in warm afternoon sunlight, conveying institutional stability and calm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHAENu1Toy00uRNMvAWbuYsbEITP3UUqSRofWrYaipLbKeZA5blHIHr-lZq1z3iKcCMiKUa2LBkhp9IUXEL2yqoqiNhMhiDyU975BdprOwv4kX2Pm6jCjMrWgyZsQB6pKAgbtK3ndtE6jaSD8Rd_qERqj_XONN9L38aYKni0sCPY4OhM_9t92uU23XvBajXKEIE22AyHMYn9bMamZKhCxvDBVqC6oF1kT6coNCT4IUe8gKf77ZLG8lOYpkXVSvOBWiNsCI-w2LiclM"/>
+</div>
+</article>
+<!-- Story 2: Secondary Focus -->
+<article class="min-h-[716px] max-w-container-max mx-auto px-6 py-12 flex flex-col md:flex-row-reverse items-center gap-12">
+<div class="w-full md:w-1/2 flex flex-col">
+<div class="flex items-center gap-3 mb-6">
+<span class="font-label-caps text-label-caps uppercase text-primary border border-white/40 bg-white/50 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">Economy</span>
+<span class="font-metadata text-metadata text-text-muted">Oct 23, 2023</span>
+</div>
+<h2 class="font-headline-h1 text-headline-h1 text-primary mb-6">Navigating the New Supply Chain Realities in Manufacturing</h2>
+<p class="font-body-reading text-body-reading text-on-surface-variant">
+                        How domestic industries are adapting to global headwinds by localizing components and leveraging targeted state incentives to build resilience.
+                    </p>
+</div>
+<div class="w-full md:w-1/2 h-[512px] relative rounded-2xl overflow-hidden shadow-lg shadow-black/5">
+<img alt="Abstract close-up of precise industrial machinery with metallic textures and clean lines, soft focus." class="absolute inset-0 w-full h-full object-cover grayscale opacity-90" data-alt="Abstract close-up of precise industrial manufacturing machinery with brushed metal textures and clean geometric lines, soft industrial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA0Qjf7rASvYs7JnlNzFnBY3Xy8AjsuO0TArDtlwPmokme9bY3HGJNujreJsATndGGDRcaWHCdXMwDacGOd3gJf8NFzNTseoXslACmySOdXva3WQ5md9n8bncGjghou_e6ioTHSydBls3Aa0h9tcW9NC1Fg5h6XT5gnfkNa20Ght1tcKB0sbsmSvUzY61Nn9NCvsRpG2ZihEuqgqRwmlGzF51PtDJ8VcpkkwcK4AG5g1Xnt7qPk-4tSjsg1jFNnU6dgDix8gB5Vat1"/>
+</div>
+</article>
+</section>
+<!-- Top Stories (Grid/List Hybrid) -->
+<section class="max-w-container-max mx-auto px-6 py-16 border-t border-border-subtle mt-12">
+<h3 class="font-label-caps text-label-caps text-text-muted uppercase mb-8 tracking-widest">More Top Stories</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Bento Card 1 -->
+<div class="col-span-1 md:col-span-2 bg-white/60 backdrop-blur-xl p-card-padding rounded-2xl border border-white/50 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-shadow duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Technology</span>
+<span class="font-metadata text-metadata text-text-muted">Oct 22</span>
+</div>
+<h4 class="font-headline-h2 text-headline-h2 text-primary mb-3 group-hover:text-secondary transition-colors">The Urban-Rural Divide in Emerging AI Healthcare Tools</h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant mb-6">Pilot programs in tier-2 cities reveal significant gaps in data representation and diagnostic accuracy.</p>
+</div>
+</div>
+<!-- Bento Card 2 -->
+<div class="col-span-1 bg-white/60 backdrop-blur-xl p-card-padding rounded-2xl border border-white/50 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-shadow duration-300 flex flex-col group">
+<div class="flex items-center gap-3 mb-4">
+<span class="font-label-caps text-label-caps text-on-tertiary-container uppercase">Culture</span>
+</div>
+<h4 class="font-headline-h2 text-headline-h2 text-primary mb-3 group-hover:text-on-tertiary-container transition-colors">Reviving Forgotten Textiles</h4>
+<p class="font-body-ui text-body-ui text-on-surface-variant text-sm">A new generation of weavers blending traditional motifs with modern sustainability.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Bottom NavBar (macOS Dock Style) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-auto pointer-events-none px-4">
+<nav class="bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl border border-white/50 dark:border-zinc-700/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)] rounded-full flex items-center justify-center p-1.5 overflow-x-auto whitespace-nowrap snap-center no-scrollbar gap-1 pointer-events-auto">
+<button class="text-zinc-600 dark:text-zinc-300 px-4 py-2 hover:bg-white/50 dark:hover:bg-white/10 rounded-full transition-all font-serif text-sm tracking-wide hover:scale-105 transition-transform duration-300">
+            Politics
+        </button>
+<button class="text-zinc-600 dark:text-zinc-300 px-4 py-2 hover:bg-white/50 dark:hover:bg-white/10 rounded-full transition-all font-serif text-sm tracking-wide hover:scale-105 transition-transform duration-300">
+            Economy
+        </button>
+<button class="text-zinc-600 dark:text-zinc-300 px-4 py-2 hover:bg-white/50 dark:hover:bg-white/10 rounded-full transition-all font-serif text-sm tracking-wide hover:scale-105 transition-transform duration-300">
+            Technology
+        </button>
+<button class="text-zinc-600 dark:text-zinc-300 px-4 py-2 hover:bg-white/50 dark:hover:bg-white/10 rounded-full transition-all font-serif text-sm tracking-wide hover:scale-105 transition-transform duration-300">
+            Culture
+        </button>
+<button class="text-zinc-600 dark:text-zinc-300 px-4 py-2 hover:bg-white/50 dark:hover:bg-white/10 rounded-full transition-all font-serif text-sm tracking-wide hover:scale-105 transition-transform duration-300">
+            Opinion
+        </button>
+<!-- Active State: The Daily (Homepage Context) -->
+<button class="bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-full px-5 py-2 font-semibold shadow-md shadow-zinc-900/20 font-serif text-sm tracking-wide hover:scale-105 transition-transform duration-300 ml-1">
+            The Daily
+        </button>
+</nav>
+</div>
+</body></html>
